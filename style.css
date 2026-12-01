@@ -1,8 +1,11 @@
 :root {
   color-scheme: light;
   font-family: system-ui, sans-serif;
-  color: #17241d;
-  background: #e9eee6;
+  color: #2e2332;
+  background: #f1edf3;
+  --accent: #513354;
+  --rule: #a997ae;
+  --display: Georgia, "Times New Roman", serif;
 }
 
 * {
@@ -10,61 +13,138 @@
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100svh;
   margin: 0;
-  display: grid;
-  place-items: center;
-  padding: clamp(1.25rem, 6vw, 5rem);
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
 }
 
-main {
-  width: min(100%, 66rem);
-  border-top: 0.4rem solid #294c3b;
+.frame {
+  width: min(100%, 78rem);
+  margin-inline: auto;
 }
 
-.wordmark {
-  padding: clamp(2.5rem, 7vw, 6rem) 0;
-  border-bottom: 1px solid #6f8372;
-}
-
-h1 {
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.9rem, 10.5vw, 9.5rem);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.07em;
-}
-
-section {
+.site-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding: 1.5rem 0;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
-h2 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 600;
+.brand {
+  font: 1.25rem var(--display);
 }
 
 a {
-  color: #264835;
-  font-size: clamp(1rem, 2.4vw, 1.25rem);
-  overflow-wrap: anywhere;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-}
-
-a:hover {
-  text-decoration-thickness: 2px;
+  color: var(--accent);
+  text-underline-offset: 0.24em;
 }
 
 a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 0.3rem;
+}
+
+.header-link {
+  font-weight: 600;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.93fr);
+  min-height: clamp(28rem, 47vw, 42rem);
+  padding-block: 1rem;
+}
+
+.hero-copy {
+  align-self: center;
+  padding: 2rem clamp(1.25rem, 4vw, 4rem) 2rem 0;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+h1 {
+  font-size: clamp(3.2rem, 7.7vw, 7.4rem);
+  letter-spacing: -0.07em;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  letter-spacing: -0.035em;
+}
+
+p {
+  margin: 0.8rem 0 0;
+  line-height: 1.6;
+}
+
+.hero-copy p {
+  max-width: 32ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.button {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 1.65rem;
+  padding: 0.78rem 1rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #3c2540;
+}
+
+.button:focus-visible {
+  outline-color: var(--accent);
+}
+
+.hero-image {
+  background: #37293b url("kamienie.webp") center / cover no-repeat;
+  min-height: 18rem;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.93fr);
+  gap: 1.5rem;
+  align-items: end;
+  padding: clamp(1.5rem, 5vw, 3.75rem) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.contact-links {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 42rem) {
+  .hero,
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-copy {
+    padding-right: 0;
+  }
+
+  .hero-image {
+    min-height: 0;
+    aspect-ratio: 5 / 4;
+  }
 }
