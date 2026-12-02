@@ -4,8 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kamienna Sroka to biżuteria z kamieni tworzona przez Karolinę. Zobacz jej prace na Instagramie.">
-  <meta name="theme-color" content="#f1edf3">
+  <meta name="theme-color" content="#f1edf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1520" media="(prefers-color-scheme: dark)">
   <title>Kamienna Sroka | Biżuteria z kamieni</title>
+  <link rel="canonical" href="https://kamiennasroka.pl/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Kamienna Sroka">
+  <meta property="og:title" content="Kamienna Sroka | Biżuteria z kamieni">
+  <meta property="og:description" content="Biżuteria z kamieni tworzona przez Karolinę. Zobacz prace na Instagramie.">
+  <meta property="og:url" content="https://kamiennasroka.pl/">
+  <meta property="og:image" content="https://kamiennasroka.pl/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Polerowane kamienie naturalne na ciemnym łupku">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,17 +33,19 @@
   <main class="frame">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Biżuteria<br>z kamieni</h1>
-        <p>Mam na imię Karolina. Tworzę biżuterię z różnych kamieni. Moje prace znajdziesz na Instagramie.</p>
+        <h1 id="hero-title">Biżuteria<br>z&nbsp;kamieni</h1>
+        <p>Mam na imię Karolina. Tworzę biżuterię z&nbsp;różnych kamieni. Moje prace znajdziesz na&nbsp;Instagramie.</p>
         <a class="button" href="https://www.instagram.com/kamienna_sroka/">Zobacz prace na Instagramie</a>
       </div>
-      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-image">
+        <img src="kamienie.webp" alt="Polerowane kamienie naturalne na ciemnym łupku" width="1024" height="1536" fetchpriority="high">
+      </div>
     </section>
 
     <section class="contact" id="kontakt" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Napisz do mnie</h2>
-        <p>Masz pytanie o biżuterię? Odezwij się przez e-mail lub Instagram.</p>
+        <p>Masz pytanie o biżuterię? Odezwij się przez <span class="nowrap">e-mail</span> lub Instagram.</p>
       </div>
       <ul class="contact-links">
         <li><a href="mailto:kamienna.sroka@gmail.com">kamienna.sroka@gmail.com</a></li>
@@ -35,5 +53,9 @@
       </ul>
     </section>
   </main>
+
+  <footer class="site-footer frame">
+    <p>© Kamienna Sroka</p>
+  </footer>
 </body>
 </html>

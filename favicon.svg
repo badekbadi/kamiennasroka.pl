@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .stone { fill: #513354; }
+    @media (prefers-color-scheme: dark) {
+      .stone { fill: #9a6f9e; }
+    }
+  </style>
+  <ellipse class="stone" cx="16" cy="16.5" rx="13" ry="10.5" transform="rotate(-24 16 16.5)"/>
+  <path d="M6.5 19.5c4-1 6.5-5.5 11-6.5s6.5 1 8.5-1" fill="none" stroke="#e6d6e8" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M9.5 23.5c3.5-.5 6-3.5 10-4s5-.5 7-2" fill="none" stroke="#c9a15a" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
