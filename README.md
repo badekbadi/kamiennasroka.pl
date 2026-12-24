@@ -23,6 +23,10 @@ Potem otwórz http://localhost:8000.
 
 Na telefonie widać tylko dwa naszyjniki bez klasy `wide-only`.
 
+## Sroka
+
+Rysunek jest wpisany jako SVG w `index.html` (`class="magpie"`), a animacje są w `style.css`. Grają raz po wejściu, potem ruch jest tylko po najechaniu. Przy włączonym ograniczeniu ruchu w systemie wszystko stoi.
+
 ## Krój pisma
 
 Bricolage Grotesque, licencja SIL OFL 1.1 (`fonts/OFL.txt`).
