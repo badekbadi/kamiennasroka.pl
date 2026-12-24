@@ -60,6 +60,8 @@ a:focus-visible {
   display: block;
   width: min(var(--w) * 1vw, var(--w) * 1.95vh);
   height: auto;
+  /* Zapas nad krawędzią, żeby przechył nie odsłaniał góry zdjęcia. */
+  margin-top: -0.4vw;
   mix-blend-mode: multiply;
   transform-origin: 50% 0;
 }
@@ -235,6 +237,7 @@ h1 {
   .rail img {
     flex: none;
     width: min(50vw, 32vh);
+    margin-top: -1.3vw;
   }
 
   .rail .wide-only {
