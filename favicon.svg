@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .stone { fill: #513354; }
-    @media (prefers-color-scheme: dark) {
-      .stone { fill: #9a6f9e; }
-    }
-  </style>
-  <ellipse class="stone" cx="16" cy="16.5" rx="13" ry="10.5" transform="rotate(-24 16 16.5)"/>
-  <path d="M6.5 19.5c4-1 6.5-5.5 11-6.5s6.5 1 8.5-1" fill="none" stroke="#e6d6e8" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M9.5 23.5c3.5-.5 6-3.5 10-4s5-.5 7-2" fill="none" stroke="#c9a15a" stroke-width="1.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-190 -190 1380 1380">
+  <g stroke-linejoin="round">
+    <path d="M70 470C90 300 250 215 450 170C660 120 800 130 890 270C975 400 960 590 850 720C760 830 600 850 430 870C270 890 140 830 90 700C60 620 60 560 70 470Z" fill="#5a2446" stroke="#5a2446" stroke-width="340"/>
+    <path d="M70 470C90 300 250 215 450 170C660 120 800 130 890 270C975 400 960 590 850 720C760 830 600 850 430 870C270 890 140 830 90 700C60 620 60 560 70 470Z" fill="#dcd5e1" stroke="#dcd5e1" stroke-width="130"/>
+    <path d="M70 470C90 300 250 215 450 170C660 120 800 130 890 270C975 400 960 590 850 720C760 830 600 850 430 870C270 890 140 830 90 700C60 620 60 560 70 470Z" fill="#d39a3a" transform="translate(75 75) scale(.85)"/>
+    <path d="M70 470C90 300 250 215 450 170C660 120 800 130 890 270C975 400 960 590 850 720C760 830 600 850 430 870C270 890 140 830 90 700C60 620 60 560 70 470Z" fill="#2b1722" transform="translate(180 180) scale(.64)"/>
+  </g>
 </svg>
