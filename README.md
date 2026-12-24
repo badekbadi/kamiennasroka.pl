@@ -10,6 +10,10 @@ python3 -m http.server 8000
 
 Potem otwórz http://localhost:8000.
 
+## Włączenie galerii
+
+Galeria „Prace” jest ukryta, dopóki nie ma zdjęć. Żeby ją pokazać, usuń atrybut `hidden` w trzech miejscach: przy sekcji `prace` i linku „Prace” w `index.html` oraz przy linku „Prace” w `404.html`.
+
 ## Dodanie pracy do galerii
 
 1. Przygotuj dwa rozmiary zdjęcia. Najpierw przytnij je do kwadratu. `-metadata none` usuwa dane EXIF, w tym lokalizację.
