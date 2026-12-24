@@ -9,6 +9,7 @@
   --button-hover: #3c2540;
   --button-text: #fff;
   --photo-bg: #37293b;
+  --placeholder-bg: #e0d8e4;
   --display: Georgia, "Times New Roman", serif;
   font-family: system-ui, sans-serif;
   color: var(--ink);
@@ -26,6 +27,7 @@
     --button-hover: #e8d6ea;
     --button-text: #2a1f2d;
     --photo-bg: #2a1f2d;
+    --placeholder-bg: #2c2231;
   }
 }
 
@@ -51,9 +53,10 @@ body {
 
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.25rem 1.5rem;
   padding: 1.25rem 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -72,7 +75,18 @@ a:focus-visible {
   outline-offset: 0.3rem;
 }
 
-.header-link {
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding-block: 0.35rem;
   font-weight: 600;
 }
 
@@ -89,7 +103,8 @@ a:focus-visible {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
@@ -104,6 +119,11 @@ h1 {
 h2 {
   font-size: clamp(1.8rem, 3.2vw, 2.8rem);
   letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
 }
 
 p {
@@ -144,12 +164,141 @@ p {
   background: var(--photo-bg);
 }
 
-.hero-image img {
+.hero-image img,
+.hero-image .placeholder {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+  border: 1px dashed var(--rule);
+  background: var(--placeholder-bg);
+  color: var(--ink);
+  font-size: 0.875rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.section {
+  padding-block: clamp(2rem, 5vw, 3.75rem);
+  border-top: 1px solid var(--rule);
+}
+
+.works {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem 1.25rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+.work-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 0.85rem;
+}
+
+.work-image img,
+.about-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work p {
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.work .work-status {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.work-price {
+  font-weight: 600;
+}
+
+.work-link {
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-size: 0.9375rem;
+}
+
+/* Cała karta jest klikalna, a w kodzie zostaje jeden link. */
+.work-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.work:hover .work-link {
+  text-decoration-thickness: 2px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.about-image {
+  aspect-ratio: 4 / 5;
+}
+
+.about-copy p {
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 4vw, 3rem);
+  margin: 1.75rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.steps li::marker {
+  font: 1.25rem var(--display);
+  color: var(--accent);
+}
+
+.steps p {
+  margin-top: 0.4rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .contact {
@@ -193,8 +342,19 @@ p {
 
 @media (max-width: 42rem) {
   .hero,
+  .about,
+  .steps,
   .contact {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+
+  .about-image {
+    aspect-ratio: 5 / 4;
   }
 
   .hero-copy {

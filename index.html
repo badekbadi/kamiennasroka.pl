@@ -27,19 +27,135 @@
 <body>
   <header class="site-header frame">
     <span class="brand">Kamienna Sroka</span>
-    <a class="header-link" href="#kontakt">Kontakt</a>
+    <nav aria-label="Główna">
+      <ul class="site-nav">
+        <li><a href="#prace">Prace</a></li>
+        <li><a href="#o-mnie">O&nbsp;mnie</a></li>
+        <li><a href="#zamowienie">Jak&nbsp;zamówić</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main class="frame">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Biżuteria<br>z&nbsp;kamieni</h1>
-        <p>Mam na imię Karolina. Tworzę biżuterię z&nbsp;różnych kamieni. Moje prace znajdziesz na&nbsp;Instagramie.</p>
-        <a class="button" href="https://www.instagram.com/kamienna_sroka/">Zobacz prace na Instagramie</a>
+        <p>Mam na imię Karolina. Robię [RODZAJE BIŻUTERII] z&nbsp;[KAMIENIE].</p>
+        <a class="button" href="#prace">Zobacz prace</a>
       </div>
       <div class="hero-image">
-        <img src="kamienie.webp" alt="Polerowane kamienie naturalne na ciemnym łupku" width="1024" height="1536" fetchpriority="high">
+        <!-- Docelowo: <img src="…" alt="…" width="…" height="…" fetchpriority="high"> -->
+        <div class="placeholder">[ZDJĘCIE: biżuteria na osobie]</div>
       </div>
+    </section>
+
+    <section class="section" id="prace" aria-labelledby="works-title">
+      <h2 id="works-title">Prace</h2>
+      <!-- Etykieta .work-status jest opcjonalna: „Sprzedana” albo „Na zamówienie”. Przy dostępnych pracach ją pomijamy. -->
+      <ul class="works">
+        <li class="work">
+          <div class="work-image">
+            <div class="placeholder">[ZDJĘCIE: praca-01.jpg]</div>
+          </div>
+          <h3>[NAZWA 1]</h3>
+          <p>[KAMIEŃ, METAL], [WYMIARY]</p>
+          <p class="work-price">[CENA]&nbsp;zł</p>
+          <a class="work-link" href="mailto:kamienna.sroka@gmail.com?subject=Pytanie%20o%20pracę:%20[NAZWA-1]">Zapytaj mailem<span class="visually-hidden"> o&nbsp;pracę [NAZWA 1]</span></a>
+        </li>
+        <li class="work">
+          <div class="work-image">
+            <div class="placeholder">[ZDJĘCIE: praca-02.jpg]</div>
+          </div>
+          <h3>[NAZWA 2]</h3>
+          <p>[KAMIEŃ, METAL], [WYMIARY]</p>
+          <p class="work-price">[CENA]&nbsp;zł</p>
+          <a class="work-link" href="mailto:kamienna.sroka@gmail.com?subject=Pytanie%20o%20pracę:%20[NAZWA-2]">Zapytaj mailem<span class="visually-hidden"> o&nbsp;pracę [NAZWA 2]</span></a>
+        </li>
+        <li class="work">
+          <div class="work-image">
+            <div class="placeholder">[ZDJĘCIE: praca-03.jpg]</div>
+          </div>
+          <h3>[NAZWA 3]</h3>
+          <p>[KAMIEŃ, METAL], [WYMIARY]</p>
+          <p class="work-price">[CENA]&nbsp;zł</p>
+          <a class="work-link" href="mailto:kamienna.sroka@gmail.com?subject=Pytanie%20o%20pracę:%20[NAZWA-3]">Zapytaj mailem<span class="visually-hidden"> o&nbsp;pracę [NAZWA 3]</span></a>
+        </li>
+        <li class="work">
+          <div class="work-image">
+            <div class="placeholder">[ZDJĘCIE: praca-04.jpg]</div>
+          </div>
+          <h3>[NAZWA 4]</h3>
+          <p>[KAMIEŃ, METAL], [WYMIARY]</p>
+          <p class="work-price">[CENA]&nbsp;zł</p>
+          <a class="work-link" href="mailto:kamienna.sroka@gmail.com?subject=Pytanie%20o%20pracę:%20[NAZWA-4]">Zapytaj mailem<span class="visually-hidden"> o&nbsp;pracę [NAZWA 4]</span></a>
+        </li>
+        <li class="work">
+          <div class="work-image">
+            <div class="placeholder">[ZDJĘCIE: praca-05.jpg]</div>
+          </div>
+          <h3>[NAZWA 5]</h3>
+          <p>[KAMIEŃ, METAL], [WYMIARY]</p>
+          <p class="work-price">[CENA]&nbsp;zł</p>
+          <a class="work-link" href="mailto:kamienna.sroka@gmail.com?subject=Pytanie%20o%20pracę:%20[NAZWA-5]">Zapytaj mailem<span class="visually-hidden"> o&nbsp;pracę [NAZWA 5]</span></a>
+        </li>
+        <li class="work">
+          <div class="work-image">
+            <div class="placeholder">[ZDJĘCIE: praca-06.jpg]</div>
+          </div>
+          <h3>[NAZWA 6]</h3>
+          <p>[KAMIEŃ, METAL], [WYMIARY]</p>
+          <p class="work-price">[CENA]&nbsp;zł</p>
+          <a class="work-link" href="mailto:kamienna.sroka@gmail.com?subject=Pytanie%20o%20pracę:%20[NAZWA-6]">Zapytaj mailem<span class="visually-hidden"> o&nbsp;pracę [NAZWA 6]</span></a>
+        </li>
+        <li class="work">
+          <div class="work-image">
+            <div class="placeholder">[ZDJĘCIE: praca-07.jpg]</div>
+          </div>
+          <h3>[NAZWA 7]</h3>
+          <p>[KAMIEŃ, METAL], [WYMIARY]</p>
+          <p class="work-price">[CENA]&nbsp;zł</p>
+          <a class="work-link" href="mailto:kamienna.sroka@gmail.com?subject=Pytanie%20o%20pracę:%20[NAZWA-7]">Zapytaj mailem<span class="visually-hidden"> o&nbsp;pracę [NAZWA 7]</span></a>
+        </li>
+        <li class="work">
+          <div class="work-image">
+            <div class="placeholder">[ZDJĘCIE: praca-08.jpg]</div>
+            <p class="work-status">[STATUS]</p>
+          </div>
+          <h3>[NAZWA 8]</h3>
+          <p>[KAMIEŃ, METAL], [WYMIARY]</p>
+          <p class="work-price">[CENA]&nbsp;zł</p>
+          <a class="work-link" href="mailto:kamienna.sroka@gmail.com?subject=Pytanie%20o%20pracę:%20[NAZWA-8]">Zapytaj mailem<span class="visually-hidden"> o&nbsp;pracę [NAZWA 8]</span></a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section about" id="o-mnie" aria-labelledby="about-title">
+      <div class="about-image">
+        <div class="placeholder">[ZDJĘCIE: Karolina przy pracy]</div>
+      </div>
+      <div class="about-copy">
+        <h2 id="about-title">O&nbsp;mnie</h2>
+        <p>Biżuterię robię od [ROK], w&nbsp;[MIASTO]. Kamienie wybieram [SKĄD I&nbsp;JAK]. Najbardziej lubię pracować z&nbsp;[ULUBIONY KAMIEŃ], bo [POWÓD].</p>
+      </div>
+    </section>
+
+    <section class="section" id="zamowienie" aria-labelledby="order-title">
+      <h2 id="order-title">Jak zamówić</h2>
+      <ol class="steps">
+        <li>
+          <h3>Wybierz pracę</h3>
+          <p>Zapamiętaj jej nazwę. Na zamówienie: [TAK/NIE, CZAS WYKONANIA].</p>
+        </li>
+        <li>
+          <h3>Napisz do mnie</h3>
+          <p>Na <a href="https://www.instagram.com/kamienna_sroka/">Instagramie</a> albo <a href="mailto:kamienna.sroka@gmail.com">mailem</a>. Odpowiadam w&nbsp;ciągu [CZAS ODPOWIEDZI].</p>
+        </li>
+        <li>
+          <h3>Ustalamy szczegóły</h3>
+          <p>Płatność: [FORMY PŁATNOŚCI]. Wysyłka: [SPOSÓB I&nbsp;KOSZT].</p>
+        </li>
+      </ol>
     </section>
 
     <section class="contact" id="kontakt" aria-labelledby="contact-title">
@@ -55,7 +171,7 @@
   </main>
 
   <footer class="site-footer frame">
-    <p>© Kamienna Sroka</p>
+    <p>© Kamienna Sroka · [NAZWA, ADRES, E-MAIL SPRZEDAWCY]</p>
   </footer>
 </body>
 </html>
