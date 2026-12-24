@@ -1,368 +1,143 @@
 @font-face {
-  font-family: "Bona Nova";
-  src: url("fonts/BonaNova-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Bona Nova";
-  src: url("fonts/BonaNova-Bold.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 600;
   font-display: swap;
 }
 
 :root {
-  color-scheme: light dark;
-  --slate: #2b1722;
-  --plum: #5a2446;
-  --chalcedony: #dcd5e1;
-  --milk: #f4f2f6;
-  --ochre: #d39a3a;
-  --smoky: #6e5a4b;
-
-  --works-bg: var(--milk);
-  --contact-bg: var(--chalcedony);
-  --text: var(--slate);
-  --link: var(--plum);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --works-bg: #1b0d15;
-    --contact-bg: var(--plum);
-    --text: var(--milk);
-    --link: var(--chalcedony);
-  }
+  color-scheme: light;
+  --ink: #1d2c86;
+  --gutter: clamp(1.25rem, 3.4vw, 3.5rem);
 }
 
 * {
   box-sizing: border-box;
-}
-
-html {
-  background: var(--slate);
+  margin: 0;
 }
 
 body {
-  margin: 0;
-  color: var(--text);
-  font: 400 clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem) / 1.5 "Bona Nova", Georgia, serif;
+  background: #fff;
+  color: var(--ink);
+  font: 400 clamp(1.1rem, 1.35vw, 1.6rem) / 1.4 "Bricolage Grotesque", system-ui, sans-serif;
 }
 
-.frame {
-  width: min(100% - 2 * clamp(1.25rem, 5vw, 5rem), 82rem);
-  margin-inline: auto;
-}
-
-h1,
-h2 {
-  margin: 0;
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: clamp(3.4rem, 7.6vw, 7.5rem);
-}
-
-h2 {
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-}
-
-p {
-  max-width: 34ch;
-  margin: 1.25rem 0 0;
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
 }
 
 a {
-  color: var(--link);
-  text-decoration-thickness: 0.08em;
+  display: inline-block;
+  padding-block: 0.1em;
+  color: inherit;
+  text-decoration-thickness: 0.07em;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration-thickness: 0.16em;
+  text-decoration-thickness: 0.14em;
 }
 
 a:focus-visible {
   outline: 3px solid currentColor;
-  outline-offset: 0.25rem;
+  outline-offset: 0.2rem;
 }
 
-main:focus {
-  outline: none;
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-.skip {
-  position: absolute;
-  z-index: 3;
-  top: 0.5rem;
-  left: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--milk);
-  color: var(--slate);
-  transform: translateY(-200%);
-}
-
-.skip:focus {
-  transform: none;
-}
-
-/* Nagłówek leży na otwarciu. Linki stoją po lewej, z dala od jasnych słojów. */
-.masthead {
-  position: absolute;
-  z-index: 2;
-  inset: 0 0 auto;
-  padding-block: 1.5rem;
-}
-
-.masthead .frame,
-.masthead nav {
+/* Naszyjniki wiszą od górnej krawędzi. --w to szerokość w procentach okna. */
+.rail {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem clamp(1.25rem, 3vw, 2.5rem);
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-inline: var(--gutter);
 }
 
-.masthead a {
-  padding-block: 0.25rem;
-  color: var(--milk);
-}
-
-.masthead .brand {
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.opening {
-  overflow: hidden;
-  overflow: clip;
-  background: var(--slate);
-  color: var(--milk);
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-  gap: clamp(4rem, 9vw, 9rem);
-  align-items: center;
-  min-height: min(100svh, 60rem);
-  padding-block: 7rem 4rem;
-}
-
-.hero-copy {
-  position: relative;
-  z-index: 1;
-}
-
-.button {
-  display: inline-block;
-  margin-top: 2rem;
-  padding: 0.7rem 1.4rem 0.8rem;
-  background: var(--ochre);
-  color: var(--slate);
-  font-weight: 700;
-  line-height: 1.25;
-  text-decoration: none;
-}
-
-.button:hover {
-  background: var(--milk);
-}
-
-.button:focus-visible {
-  outline-color: var(--milk);
-}
-
-/* Słoje: ten sam kształt kamienia, coraz węższy obrys. */
-.agate {
-  position: relative;
-  aspect-ratio: 1;
-  /* Na szerokim ekranie słoje mają wychodzić poza prawą krawędź. */
-  transform: translateX(clamp(2rem, (100vw - 78rem) * 0.35, 30rem));
-}
-
-.bands {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.band {
-  fill: none;
-  stroke-linejoin: round;
-}
-
-.band-plum { stroke: var(--plum); stroke-width: 760; }
-.band-smoky { stroke: var(--smoky); stroke-width: 350; }
-.band-chalcedony { stroke: var(--chalcedony); stroke-width: 230; }
-.band-ochre { stroke: var(--ochre); stroke-width: 84; }
-.band-milk { stroke: var(--milk); stroke-width: 44; }
-
-.agate img {
-  position: relative;
+.rail img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  clip-path: url("#stone-clip");
+  width: min(var(--w) * 1vw, var(--w) * 1.95vh);
+  height: auto;
+  mix-blend-mode: multiply;
+  transform-origin: 50% 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  .band {
-    animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  @keyframes grow {
-    from { stroke-width: 0; }
-  }
-}
-
-.works,
-.contact {
-  padding-block: clamp(4rem, 9vw, 8rem);
-}
-
-.works {
-  background: var(--works-bg);
-}
-
-.gallery {
+.intro {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 2.25rem);
-  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.5rem 4rem;
+  padding: clamp(1.5rem, 3vw, 3rem) var(--gutter);
 }
 
-.gallery li:first-child {
-  grid-area: span 2 / span 2;
-}
-
-.gallery figure {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  margin: 0;
-}
-
-.gallery img,
-.miejsce {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-
-.gallery li:first-child img,
-.gallery li:first-child .miejsce {
-  flex: 1;
-  min-height: 0;
-  aspect-ratio: auto;
-}
-
-.gallery figcaption {
-  margin-top: 0.5rem;
-  font-size: 1.15rem;
-  line-height: 1.35;
-}
-
-/* Tymczasowe miejsca na zdjęcia. Do usunięcia, gdy galeria będzie pełna. */
-.miejsce {
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: var(--contact-bg);
-  text-align: center;
-}
-
-.more {
-  margin-top: clamp(2rem, 4vw, 3rem);
-}
-
-.contact {
-  background: var(--contact-bg);
-}
-
-.contact-links {
-  display: grid;
-  justify-items: start;
-  gap: 0.75rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(1.5rem, 3.6vw, 3rem);
-  line-height: 1.2;
-}
-
-.footer {
-  padding-block: 2rem;
-  background: var(--slate);
-  color: var(--milk);
-}
-
-.footer p {
-  max-width: none;
-  margin-block: 0;
+h1 {
+  max-width: 5em;
+  font-size: clamp(3rem, 8.6vw, 12rem);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
 }
 
 .notfound {
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-  background: var(--slate);
-  color: var(--milk);
+  grid-template-columns: 1fr;
+  margin-block: auto;
 }
 
-.notfound main {
-  flex: 1;
-  padding-block: 9rem 4rem;
+.notfound h1 {
+  max-width: 7em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail img {
+    animation: sway 2.6s ease-out;
+  }
+
+  .rail img:nth-child(even) {
+    animation-name: sway-back;
+  }
+
+  @keyframes sway {
+    0% { transform: rotate(2.4deg); }
+    30% { transform: rotate(-1.5deg); }
+    60% { transform: rotate(0.7deg); }
+    100% { transform: none; }
+  }
+
+  @keyframes sway-back {
+    0% { transform: rotate(-2deg); }
+    30% { transform: rotate(1.3deg); }
+    60% { transform: rotate(-0.6deg); }
+    100% { transform: none; }
+  }
 }
 
 @media (max-width: 52rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4rem;
-    min-height: 0;
-    padding-block: 7rem 5rem;
+  .rail {
+    justify-content: center;
+    gap: 5vw;
+    padding: 0;
   }
 
-  .agate {
-    width: min(86%, 30rem);
-    margin-inline: auto;
-    transform: none;
-  }
-
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gallery li:first-child,
-  .gallery li:last-child {
-    grid-area: auto / span 2;
-  }
-
-  .gallery li:first-child img,
-  .gallery li:first-child .miejsce {
+  .rail img {
     flex: none;
-    aspect-ratio: 1;
+    width: 50vw;
   }
 
-  .gallery li:last-child img,
-  .gallery li:last-child .miejsce {
-    aspect-ratio: 2;
+  .rail .wide-only {
+    display: none;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 18.5vw;
+  }
+
+  .notfound h1 {
+    font-size: 15vw;
   }
 }

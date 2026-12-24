@@ -1,8 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-190 -190 1380 1380">
-  <g stroke-linejoin="round">
-    <path d="M70 470C90 300 250 215 450 170C660 120 800 130 890 270C975 400 960 590 850 720C760 830 600 850 430 870C270 890 140 830 90 700C60 620 60 560 70 470Z" fill="#5a2446" stroke="#5a2446" stroke-width="340"/>
-    <path d="M70 470C90 300 250 215 450 170C660 120 800 130 890 270C975 400 960 590 850 720C760 830 600 850 430 870C270 890 140 830 90 700C60 620 60 560 70 470Z" fill="#dcd5e1" stroke="#dcd5e1" stroke-width="130"/>
-    <path d="M70 470C90 300 250 215 450 170C660 120 800 130 890 270C975 400 960 590 850 720C760 830 600 850 430 870C270 890 140 830 90 700C60 620 60 560 70 470Z" fill="#d39a3a" transform="translate(75 75) scale(.85)"/>
-    <path d="M70 470C90 300 250 215 450 170C660 120 800 130 890 270C975 400 960 590 850 720C760 830 600 850 430 870C270 890 140 830 90 700C60 620 60 560 70 470Z" fill="#2b1722" transform="translate(180 180) scale(.64)"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="10.0" cy="14.0" r="5.2" fill="#1d2c86"/>
+  <circle cx="11.7" cy="27.0" r="5.2" fill="#19a7c9"/>
+  <circle cx="16.4" cy="38.0" r="5.2" fill="#f08a63"/>
+  <circle cx="23.6" cy="45.4" r="5.2" fill="#0f8f7c"/>
+  <circle cx="32.0" cy="48.0" r="8.5" fill="#c8372d"/>
+  <circle cx="40.4" cy="45.4" r="5.2" fill="#0f8f7c"/>
+  <circle cx="47.6" cy="38.0" r="5.2" fill="#f08a63"/>
+  <circle cx="52.3" cy="27.0" r="5.2" fill="#19a7c9"/>
+  <circle cx="54.0" cy="14.0" r="5.2" fill="#1d2c86"/>
 </svg>
