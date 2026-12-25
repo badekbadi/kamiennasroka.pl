@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .stone { fill: #513354; }
-    @media (prefers-color-scheme: dark) {
-      .stone { fill: #9a6f9e; }
-    }
-  </style>
-  <ellipse class="stone" cx="16" cy="16.5" rx="13" ry="10.5" transform="rotate(-24 16 16.5)"/>
-  <path d="M6.5 19.5c4-1 6.5-5.5 11-6.5s6.5 1 8.5-1" fill="none" stroke="#e6d6e8" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M9.5 23.5c3.5-.5 6-3.5 10-4s5-.5 7-2" fill="none" stroke="#c9a15a" stroke-width="1.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="10.0" cy="14.0" r="5.2" fill="#1d2c86"/>
+  <circle cx="11.7" cy="27.0" r="5.2" fill="#19a7c9"/>
+  <circle cx="16.4" cy="38.0" r="5.2" fill="#f08a63"/>
+  <circle cx="23.6" cy="45.4" r="5.2" fill="#0f8f7c"/>
+  <circle cx="32.0" cy="48.0" r="8.5" fill="#c8372d"/>
+  <circle cx="40.4" cy="45.4" r="5.2" fill="#0f8f7c"/>
+  <circle cx="47.6" cy="38.0" r="5.2" fill="#f08a63"/>
+  <circle cx="52.3" cy="27.0" r="5.2" fill="#19a7c9"/>
+  <circle cx="54.0" cy="14.0" r="5.2" fill="#1d2c86"/>
 </svg>
