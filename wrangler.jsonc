@@ -1,0 +1,19 @@
+{
+  "name": "kamiennasroka",
+  "main": "opisy-baza/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Cała strona to pliki z głównego folderu. Czego nie publikować, mówi .assetsignore.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": { "ORIGIN": "https://kamiennasroka.pl" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kamiennasroka", "database_id": "eb0caff3-ba89-4beb-b20a-73bb89c260a0" }
+  ]
+}

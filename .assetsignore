@@ -1,0 +1,12 @@
+.git
+.gitignore
+.assetsignore
+.nojekyll
+.wrangler
+.dev.vars
+.DS_Store
+CNAME
+README.md
+wrangler.jsonc
+opisy-baza
+node_modules

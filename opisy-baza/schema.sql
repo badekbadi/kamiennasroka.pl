@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS opisy (
+  id TEXT PRIMARY KEY,
+  opis TEXT NOT NULL DEFAULT '',
+  waga TEXT NOT NULL DEFAULT '',
+  zmieniono TEXT NOT NULL
+);
