@@ -2,6 +2,11 @@
   "name": "kamiennasroka",
   "main": "opisy-baza/worker.js",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "kamiennasroka.pl", "custom_domain": true },
+    { "pattern": "www.kamiennasroka.pl", "custom_domain": true }
+  ],
+  // Formularz /opisy/ łączy się z bazą przez adres workers.dev.
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
@@ -10,7 +15,8 @@
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    // Strony idą przez Workera (przekierowania z www i http), obrazki i font prosto z plików.
+    "run_worker_first": ["/*", "!/opisy/img/*", "!/naszyjniki/*", "!/fonts/*"]
   },
   "vars": { "ORIGIN": "https://kamiennasroka.pl" },
   "d1_databases": [
