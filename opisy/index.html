@@ -60,11 +60,8 @@
     textarea:focus, input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
     .weight { display: flex; align-items: center; gap: 0.6rem; }
     .weight input { width: 8rem; }
-    .finish { padding: 2rem 0; border-top: 1px solid var(--rule); }
-    .finish p { margin: 0.6rem 0 1.2rem; }
     .button {
       min-height: 44px;
-      margin-right: 0.4rem;
       padding: 0.5rem 0.9rem;
       border: 1px solid var(--ink);
       border-radius: 0;
@@ -74,7 +71,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .button.quiet { background: #fff; color: var(--ink); }
     .bar {
       position: fixed;
       inset: auto 0 0;
@@ -85,7 +81,6 @@
     }
     .bar .frame { display: flex; align-items: center; gap: 0.6rem; }
     .bar p { flex: 1; line-height: 1.25; }
-    .bar .button { margin: 0; }
     .bar small { display: block; color: var(--muted); }
     @media (min-width: 46rem) {
       .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -96,25 +91,16 @@
   <main class="frame">
     <section class="intro">
       <h1>Opisy prac</h1>
-      <p>Karolina, przy każdej pracy wpisz opis i&nbsp;wagę. Wszystko zapisuje się samo na tym telefonie, więc możesz wypełniać na raty. Otwieraj tę stronę zawsze w&nbsp;tej samej przeglądarce.</p>
-      <p>Na koniec naciśnij „Wyślij” i&nbsp;wybierz, gdzie wysłać opisy. Możesz też wysłać część i&nbsp;dokończyć później.</p>
+      <p id="wstep">Przygotowałem tę stronę, żebyś mogła wygodnie uzupełnić informacje.</p>
     </section>
 
     <ol class="works" id="works"></ol>
-
-    <section class="finish">
-      <h2>To już wszystkie</h2>
-      <p>Wyślą się tylko te prace, przy których coś wpisałaś.</p>
-      <button class="button" type="button" data-send>Wyślij opisy</button>
-      <button class="button quiet" type="button" id="copy">Kopiuj tekst</button>
-    </section>
   </main>
 
-  <div class="bar">
+  <div class="bar" id="bar">
     <div class="frame">
       <p><span id="count"></span><small id="status" role="status"></small></p>
-      <button class="button quiet" type="button" id="next">Następna</button>
-      <button class="button" type="button" data-send>Wyślij</button>
+      <button class="button" type="button" id="next">Następna</button>
     </div>
   </div>
 
@@ -169,16 +155,22 @@
     {"id": "DPfA1FHCaw1", "typ": "Wisiory, zdjęcie zbiorcze", "data": "6.10.2025", "url": "https://www.instagram.com/reel/DPfA1FHCaw1/", "w": 483, "h": 640},
     {"id": "DN8_Q6oAoUw", "typ": "Bransoletki, zdjęcie zbiorcze", "data": "29.08.2025", "url": "https://www.instagram.com/p/DN8_Q6oAoUw/", "w": 480, "h": 640}
   ];
-  const KEY = 'kamienna-sroka-opisy';
+  const API = 'https://kamiennasroka.bart-konieczka.workers.dev/api/opisy';
   const $ = id => document.getElementById(id);
+  const pamiec = {
+    get(k, brak) { try { return JSON.parse(localStorage.getItem(k)) ?? brak; } catch { return brak; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* działa też bez pamięci */ } },
+  };
 
-  // { [id]: { opis, waga } }
-  let dane = {};
-  try { dane = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* brak zapisu */ }
+  // Klucz jest w linku po znaku #. Zapamiętujemy go, żeby potem wystarczył sam adres strony.
+  const klucz = location.hash.slice(1) || pamiec.get('kamienna-sroka-klucz', '');
 
-  const wpis = p => ({ opis: (dane[p.id]?.opis || '').trim(), waga: (dane[p.id]?.waga || '').trim() });
-  const komplet = p => { const w = wpis(p); return Boolean(w.opis && w.waga); };
-  const zaczete = () => PRACE.filter(p => { const w = wpis(p); return w.opis || w.waga; });
+  let baza = {};                                          // co jest w bazie: { [id]: { opis, waga } }
+  const kolejka = pamiec.get('kamienna-sroka-kolejka', {}); // co wpisano, a baza jeszcze nie potwierdziła
+  let gotowe = false, trwa = false, zapisy = 0, timer;
+
+  const wartosc = (id, pole) => kolejka[id]?.[pole] ?? baza[id]?.[pole] ?? '';
+  const komplet = p => Boolean(wartosc(p.id, 'opis').trim() && wartosc(p.id, 'waga').trim());
   const status = t => { $('status').textContent = t; };
   const licz = () => { $('count').textContent = `${PRACE.filter(komplet).length} z ${PRACE.length} gotowe`; };
 
@@ -189,59 +181,114 @@
         <h2>${i + 1}. ${p.typ}</h2>
         <p class="meta">Na Instagramie od ${p.data}${p.tagi ? `. Oznaczone: ${p.tagi}` : ''}</p>
         <label for="o-${p.id}">Opis</label>
-        <textarea id="o-${p.id}" data-id="${p.id}" data-pole="opis" rows="4" autocapitalize="sentences"></textarea>
+        <textarea id="o-${p.id}" data-id="${p.id}" data-pole="opis" rows="4" maxlength="5000" autocapitalize="sentences" disabled></textarea>
         <label for="w-${p.id}">${p.typ.includes(' i ') ? 'Waga kompletu' : 'Waga'}</label>
-        <div class="weight"><input id="w-${p.id}" data-id="${p.id}" data-pole="waga" type="text" inputmode="decimal" autocomplete="off"> <span>g</span></div>
+        <div class="weight"><input id="w-${p.id}" data-id="${p.id}" data-pole="waga" type="text" inputmode="decimal" maxlength="50" autocomplete="off" disabled> <span>g</span></div>
       </div>
     </li>`).join('');
 
-  for (const el of document.querySelectorAll('[data-pole]')) el.value = dane[el.dataset.id]?.[el.dataset.pole] || '';
-  licz();
+  const pola = [...document.querySelectorAll('[data-pole]')];
+
+  const pokaz = () => {
+    for (const el of pola) {
+      const v = wartosc(el.dataset.id, el.dataset.pole);
+      if (el !== document.activeElement && el.value !== v) el.value = v;
+    }
+    licz();
+  };
+
+  const zapytaj = async (sciezka, opcje) => {
+    const r = await fetch(API + sciezka, {
+      ...opcje,
+      headers: { Authorization: `Bearer ${klucz}`, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (r.status === 401) zlyLink();
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  };
+
+  const zlyLink = () => {
+    gotowe = false;
+    $('wstep').textContent = 'Ten link jest niepełny albo już nie działa. Otwórz stronę z linku, który dostałaś w wiadomości.';
+    $('works').hidden = $('bar').hidden = true;
+  };
+
+  const wKolejce = (id, pole, v) => {
+    kolejka[id] = { ...kolejka[id], [pole]: v };
+    pamiec.set('kamienna-sroka-kolejka', kolejka);
+  };
+
+  const zapisz = async () => {
+    clearTimeout(timer);
+    if (trwa || !gotowe || !Object.keys(kolejka).length) return;
+    trwa = true;
+    try {
+      for (let id; (id = Object.keys(kolejka)[0]);) {
+        const paczka = { ...kolejka[id] };
+        zapisy++;
+        baza[id] = await zapytaj(`/${id}`, { method: 'PUT', body: JSON.stringify(paczka), keepalive: true });
+        // To, co dopisano w trakcie wysyłania, zostaje w kolejce na następną rundę.
+        for (const p in paczka) if (kolejka[id][p] === paczka[p]) delete kolejka[id][p];
+        if (!Object.keys(kolejka[id]).length) delete kolejka[id];
+        pamiec.set('kamienna-sroka-kolejka', kolejka);
+      }
+      status('Zapisane');
+    } catch {
+      status('Brak połączenia, zapiszę za chwilę');
+      timer = setTimeout(zapisz, 5000);
+    } finally {
+      trwa = false;
+    }
+  };
+
+  const wczytaj = async () => {
+    const przed = zapisy;
+    const wpisy = await zapytaj('');
+    if (przed !== zapisy) return; // w międzyczasie coś zapisano, ta odpowiedź może być nieaktualna
+    baza = Object.fromEntries(wpisy.map(w => [w.id, w]));
+    pokaz();
+  };
+
+  const start = async () => {
+    status('Wczytuję…');
+    try {
+      await wczytaj();
+    } catch {
+      if ($('works').hidden) return;
+      status('Brak połączenia, próbuję dalej');
+      return setTimeout(start, 4000);
+    }
+    pamiec.set('kamienna-sroka-klucz', klucz);
+
+    // Wpisy z pierwszej wersji formularza, która trzymała je tylko w telefonie.
+    const stare = pamiec.get('kamienna-sroka-opisy', {});
+    for (const p of PRACE) for (const pole of ['opis', 'waga']) {
+      if (stare[p.id]?.[pole] && !wartosc(p.id, pole)) wKolejce(p.id, pole, stare[p.id][pole]);
+    }
+    try { localStorage.removeItem('kamienna-sroka-opisy'); } catch { /* nic */ }
+
+    gotowe = true;
+    for (const el of pola) el.disabled = false;
+    pokaz();
+    status('');
+    zapisz();
+  };
 
   $('works').addEventListener('input', e => {
     const { id, pole } = e.target.dataset;
     if (!pole) return;
-    dane[id] = { ...dane[id], [pole]: e.target.value };
+    wKolejce(id, pole, e.target.value);
     licz();
-    try {
-      localStorage.setItem(KEY, JSON.stringify(dane));
-      status('Zapisane');
-    } catch {
-      status('Nie zapisuje się! Wyślij przed zamknięciem');
-    }
+    status('Zapisuję…');
+    clearTimeout(timer);
+    timer = setTimeout(zapisz, 700);
   });
 
-  const tekst = () => {
-    const lista = zaczete();
-    return `Kamienna Sroka, opisy prac (${lista.length} z ${PRACE.length})\n\n` + lista.map(p => {
-      const w = wpis(p);
-      return `${PRACE.indexOf(p) + 1}. ${p.typ} [${p.id}]\nWaga: ${w.waga ? w.waga + ' g' : 'brak'}\nOpis: ${w.opis || 'brak'}`;
-    }).join('\n\n');
-  };
-
-  const kopiuj = async () => {
-    if (!zaczete().length) return status('Najpierw coś wpisz');
-    try {
-      await navigator.clipboard.writeText(tekst());
-      status('Skopiowane, wklej w wiadomość');
-    } catch {
-      status('Nie udało się skopiować');
-    }
-  };
-
-  const wyslij = async () => {
-    if (!zaczete().length) return status('Najpierw coś wpisz');
-    if (!navigator.share) return kopiuj();
-    try {
-      await navigator.share({ text: tekst() });
-      status('Przekazane do wysłania');
-    } catch (e) {
-      if (e.name !== 'AbortError') kopiuj();
-    }
-  };
-
-  for (const b of document.querySelectorAll('[data-send]')) b.addEventListener('click', wyslij);
-  $('copy').addEventListener('click', kopiuj);
+  const odswiez = () => { if (gotowe && !trwa && !Object.keys(kolejka).length) wczytaj().catch(() => {}); };
+  document.addEventListener('visibilitychange', () => document.hidden ? zapisz() : (zapisz(), odswiez()));
+  addEventListener('online', zapisz);
+  setInterval(() => { if (!document.hidden) odswiez(); }, 20000);
 
   // Pierwsza nieuzupełniona praca poniżej tej, która jest teraz na ekranie; na końcu listy wraca do początku.
   $('next').addEventListener('click', () => {
@@ -249,6 +296,9 @@
     if (!puste.length) return status('Wszystko uzupełnione');
     (puste.find(el => el.getBoundingClientRect().top > 40) || puste[0]).scrollIntoView();
   });
+
+  licz();
+  if (klucz) start(); else zlyLink();
   </script>
 </body>
 </html>
