@@ -31,7 +31,7 @@ Rysunek jest wpisany jako SVG w `index.html` (`class="magpie"`), a animacje są 
 
 `/opisy/` to formularz, w którym przy każdej pracy wpisuje się opis i wagę. Wpisy trafiają od razu do bazy D1 `kamiennasroka` w Cloudflare przez Worker `kamiennasroka` (`opisy-baza/worker.js`, ustawienia w `wrangler.jsonc`).
 
-- Formularz otwiera się tylko z linku z kluczem: `https://kamiennasroka.pl/opisy/#klucz`. Klucz jest sekretem `KLUCZ` Workera i nie może trafić do repo. Nowy ustawia `npx wrangler secret put KLUCZ`.
+- Formularz otwiera się tylko z linku z kluczem: `https://kamiennasroka.pl/opisy/#klucz`. Klucz jest sekretem `KLUCZ` Workera i nie może trafić do repo. Nowy ustawia `npx wrangler secret put KLUCZ`; można podać kilka po przecinku.
 - Podgląd wpisów: `npx wrangler d1 execute kamiennasroka --remote --command "SELECT * FROM opisy"`.
 - Worker ma też kopię całej strony, przygotowaną do przenosin hostingu z GitHub Pages. Wdraża ją `npx wrangler deploy`.
 

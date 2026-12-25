@@ -29,7 +29,10 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
     const klucz = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');
-    if (!env.KLUCZ || !(await zgodne(klucz, env.KLUCZ))) return odp({ blad: 'Zły klucz' }, 401);
+    // KLUCZ może mieć kilka kluczy po przecinku, np. nowy i stary.
+    const klucze = (env.KLUCZ || '').split(',').filter(Boolean);
+    const pasuje = await Promise.all(klucze.map(k => zgodne(klucz, k)));
+    if (!pasuje.includes(true)) return odp({ blad: 'Zły klucz' }, 401);
 
     try {
       if (req.method === 'GET' && pathname === '/api/opisy') {
