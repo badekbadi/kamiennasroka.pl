@@ -1,0 +1,7 @@
+# GitHub Pages składa stronę Jekyllem. Każda praca to jeden plik w folderze _prace.
+collections:
+  prace:
+    output: false
+
+exclude:
+  - README.md
