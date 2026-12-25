@@ -1,6 +1,16 @@
 # kamiennasroka.pl
 
-Strona Kamiennej Sroki: czysty HTML i CSS na GitHub Pages. Każda zmiana na gałęzi `main` od razu trafia na stronę.
+Strona Kamiennej Sroki: czysty HTML i CSS w Cloudflare (Worker `kamiennasroka`, ustawienia w `wrangler.jsonc`).
+
+## Publikowanie
+
+Sam merge do `main` nie publikuje strony. Po zmianie uruchom w głównym folderze:
+
+```sh
+npx wrangler deploy
+```
+
+Plików i folderów z listy `.assetsignore` nie ma na stronie.
 
 ## Podgląd lokalny
 
@@ -33,7 +43,6 @@ Rysunek jest wpisany jako SVG w `index.html` (`class="magpie"`), a animacje są 
 
 - Formularz otwiera się tylko z linku z kluczem: `https://kamiennasroka.pl/opisy/#klucz`. Klucz jest sekretem `KLUCZ` Workera i nie może trafić do repo. Nowy ustawia `npx wrangler secret put KLUCZ`; można podać kilka po przecinku.
 - Podgląd wpisów: `npx wrangler d1 execute kamiennasroka --remote --command "SELECT * FROM opisy"`.
-- Worker ma też kopię całej strony, przygotowaną do przenosin hostingu z GitHub Pages. Wdraża ją `npx wrangler deploy`.
 
 ## Krój pisma
 
