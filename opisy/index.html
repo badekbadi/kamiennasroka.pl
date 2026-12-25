@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f1edf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1520" media="(prefers-color-scheme: dark)">
+  <title>Opisy prac | Kamienna Sroka</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body { padding-bottom: 6rem; }
+    .frame { max-width: 60rem; }
+    h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); }
+    .intro { padding: 1.75rem 0 2rem; }
+    .intro p { max-width: 38rem; }
+    .works { margin: 0; padding: 0; list-style: none; }
+    .work {
+      display: grid;
+      gap: 1rem 2rem;
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--rule);
+      scroll-margin-top: 0.5rem;
+    }
+    .work img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+    .work h2 { font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.15; }
+    .meta { margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--muted); }
+    label { display: block; margin: 1rem 0 0.35rem; font-weight: 600; }
+    textarea, input {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid var(--rule);
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font: 1.0625rem/1.5 system-ui, sans-serif;
+    }
+    textarea { display: block; min-height: 7.5rem; resize: vertical; field-sizing: content; }
+    textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .weight { display: flex; align-items: center; gap: 0.6rem; }
+    .weight input { width: 8rem; }
+    .finish { padding: 2rem 0; border-top: 1px solid var(--rule); }
+    .finish .button { margin-right: 0.6rem; }
+    button { font: inherit; cursor: pointer; }
+    .button.quiet { background: transparent; color: var(--accent); }
+    .bar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 1;
+      padding: 0.6rem clamp(1.25rem, 5vw, 5rem) calc(0.6rem + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .bar .frame { display: flex; align-items: center; gap: 0.6rem; }
+    .bar p { flex: 1; margin: 0; line-height: 1.25; }
+    .bar .button { margin: 0; min-height: 44px; padding: 0.5rem 0.8rem; }
+    .bar small { display: block; color: var(--muted); }
+    @media (min-width: 46rem) {
+      .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header frame">
+    <span class="brand">Kamienna Sroka</span>
+  </header>
+
+  <main class="frame">
+    <section class="intro">
+      <h1>Opisy prac</h1>
+      <p>Karolina, przy każdej pracy wpisz opis i&nbsp;wagę. Wszystko zapisuje się samo na tym telefonie, więc możesz wypełniać na raty. Otwieraj tę stronę zawsze w&nbsp;tej samej przeglądarce.</p>
+      <p>Na koniec naciśnij „Wyślij” i&nbsp;wybierz, gdzie wysłać opisy. Możesz też wysłać część i&nbsp;dokończyć później.</p>
+    </section>
+
+    <ol class="works" id="works"></ol>
+
+    <section class="finish">
+      <h2>To już wszystkie</h2>
+      <p>Wyślą się tylko te prace, przy których coś wpisałaś.</p>
+      <button class="button" type="button" data-send>Wyślij opisy</button>
+      <button class="button quiet" type="button" id="copy">Kopiuj tekst</button>
+    </section>
+  </main>
+
+  <div class="bar">
+    <div class="frame">
+      <p><span id="count"></span><small id="status" role="status"></small></p>
+      <button class="button quiet" type="button" id="next">Następna</button>
+      <button class="button" type="button" data-send>Wyślij</button>
+    </div>
+  </div>
+
+  <script>
+  const PRACE = [
+    {"id": "DhYDU1-hfHA", "typ": "Naszyjnik", "data": "25.12.2026", "url": "https://www.instagram.com/p/DhYDU1-hfHA/", "w": 514, "h": 640, "tagi": "ametyst"},
+    {"id": "DhWzSATIZ4r", "typ": "Naszyjnik", "data": "24.12.2026", "url": "https://www.instagram.com/p/DhWzSATIZ4r/", "w": 482, "h": 640},
+    {"id": "DhWlkzmifTW", "typ": "Bransoletka męska", "data": "24.12.2026", "url": "https://www.instagram.com/p/DhWlkzmifTW/", "w": 640, "h": 640, "tagi": "tygrysie oko"},
+    {"id": "Dg58RWOiXsy", "typ": "Bransoletka", "data": "13.12.2026", "url": "https://www.instagram.com/p/Dg58RWOiXsy/", "w": 640, "h": 482},
+    {"id": "Dg5741FCSYa", "typ": "Naszyjnik", "data": "13.12.2026", "url": "https://www.instagram.com/p/Dg5741FCSYa/", "w": 482, "h": 640, "tagi": "agat pajęczy"},
+    {"id": "DguGmV0oX8-", "typ": "Naszyjnik", "data": "9.12.2026", "url": "https://www.instagram.com/p/DguGmV0oX8-/", "w": 640, "h": 640},
+    {"id": "DatI0bPiwsV", "typ": "Naszyjnik", "data": "12.07.2026", "url": "https://www.instagram.com/reel/DatI0bPiwsV/", "w": 360, "h": 464},
+    {"id": "DagOLsgCcRq", "typ": "Naszyjnik", "data": "7.07.2026", "url": "https://www.instagram.com/reel/DagOLsgCcRq/", "w": 360, "h": 570},
+    {"id": "Dad56FqCRiW", "typ": "Naszyjnik i kolczyki", "data": "6.07.2026", "url": "https://www.instagram.com/reel/Dad56FqCRiW/", "w": 360, "h": 464},
+    {"id": "DadyS4EixYX", "typ": "Naszyjnik", "data": "6.07.2026", "url": "https://www.instagram.com/reel/DadyS4EixYX/", "w": 360, "h": 464},
+    {"id": "DadvldTiaM2", "typ": "Naszyjnik", "data": "6.07.2026", "url": "https://www.instagram.com/reel/DadvldTiaM2/", "w": 360, "h": 464},
+    {"id": "DaUG0H-iVxQ", "typ": "Naszyjnik i kolczyki", "data": "2.07.2026", "url": "https://www.instagram.com/reel/DaUG0H-iVxQ/", "w": 360, "h": 464},
+    {"id": "DZft8KgCiq3", "typ": "Naszyjnik i kolczyki", "data": "12.06.2026", "url": "https://www.instagram.com/p/DZft8KgCiq3/", "w": 482, "h": 640},
+    {"id": "DZC9Y8sC9Yw", "typ": "Bransoletka", "data": "1.06.2026", "url": "https://www.instagram.com/p/DZC9Y8sC9Yw/", "w": 482, "h": 640},
+    {"id": "DYk1HB0C416", "typ": "Naszyjnik", "data": "20.05.2026", "url": "https://www.instagram.com/p/DYk1HB0C416/", "w": 480, "h": 640, "tagi": "czarne perły"},
+    {"id": "DYcjvMgCgP7", "typ": "Bransoletka", "data": "17.05.2026", "url": "https://www.instagram.com/p/DYcjvMgCgP7/", "w": 505, "h": 640},
+    {"id": "DYcaFupi14e", "typ": "Bransoletka", "data": "17.05.2026", "url": "https://www.instagram.com/p/DYcaFupi14e/", "w": 580, "h": 640},
+    {"id": "DYcYoNnCPgw", "typ": "Bransoletka", "data": "17.05.2026", "url": "https://www.instagram.com/p/DYcYoNnCPgw/", "w": 480, "h": 640, "tagi": "koral"},
+    {"id": "DYcYIa0Czkc", "typ": "Bransoletka", "data": "17.05.2026", "url": "https://www.instagram.com/p/DYcYIa0Czkc/", "w": 500, "h": 640},
+    {"id": "DYV6v0qiEKP", "typ": "Bransoletka", "data": "14.05.2026", "url": "https://www.instagram.com/p/DYV6v0qiEKP/", "w": 640, "h": 640},
+    {"id": "DYVWGYAiS3l", "typ": "Bransoletka i pierścionek", "data": "14.05.2026", "url": "https://www.instagram.com/p/DYVWGYAiS3l/", "w": 482, "h": 640},
+    {"id": "DPpfI9NAviQ", "typ": "Bransoletka", "data": "10.10.2025", "url": "https://www.instagram.com/reel/DPpfI9NAviQ/", "w": 361, "h": 496},
+    {"id": "DPexBRYAdMg", "typ": "Bransoletka", "data": "6.10.2025", "url": "https://www.instagram.com/reel/DPexBRYAdMg/", "w": 486, "h": 640},
+    {"id": "DPewfG9DTAi", "typ": "Bransoletka", "data": "6.10.2025", "url": "https://www.instagram.com/reel/DPewfG9DTAi/", "w": 361, "h": 522},
+    {"id": "DPev7n8D1Ds", "typ": "Bransoletka", "data": "6.10.2025", "url": "https://www.instagram.com/reel/DPev7n8D1Ds/", "w": 361, "h": 544},
+    {"id": "DPeuz8bjB7h", "typ": "Bransoletka", "data": "6.10.2025", "url": "https://www.instagram.com/reel/DPeuz8bjB7h/", "w": 361, "h": 566, "tagi": "bursztyn, masa perłowa"},
+    {"id": "DPL9W8VAphU", "typ": "Wisior", "data": "29.09.2025", "url": "https://www.instagram.com/reel/DPL9W8VAphU/", "w": 361, "h": 500, "tagi": "cytryn, srebro"},
+    {"id": "DO4IT1EgiLu", "typ": "Bransoletka", "data": "21.09.2025", "url": "https://www.instagram.com/p/DO4IT1EgiLu/", "w": 480, "h": 640},
+    {"id": "DO3y8GgApMY", "typ": "Naszyjnik", "data": "21.09.2025", "url": "https://www.instagram.com/p/DO3y8GgApMY/", "w": 480, "h": 640},
+    {"id": "DN3h3zkxFu4", "typ": "Bransoletka i pierścionek", "data": "27.08.2025", "url": "https://www.instagram.com/p/DN3h3zkxFu4/", "w": 640, "h": 640},
+    {"id": "DNmNFGqijGO", "typ": "Bransoletka", "data": "20.08.2025", "url": "https://www.instagram.com/p/DNmNFGqijGO/", "w": 640, "h": 640},
+    {"id": "DNI4FwbiIl-", "typ": "Bransoletka", "data": "9.08.2025", "url": "https://www.instagram.com/p/DNI4FwbiIl-/", "w": 480, "h": 640},
+    {"id": "DM8rCvPiFpo", "typ": "Bransoletka na stopę", "data": "4.08.2025", "url": "https://www.instagram.com/p/DM8rCvPiFpo/", "w": 640, "h": 482},
+    {"id": "DMctJvhi-tp", "typ": "Bransoletka", "data": "23.07.2025", "url": "https://www.instagram.com/p/DMctJvhi-tp/", "w": 522, "h": 640, "tagi": "masa perłowa"},
+    {"id": "DMcKyW1iDoX", "typ": "Bransoletka i pierścionek", "data": "22.07.2025", "url": "https://www.instagram.com/p/DMcKyW1iDoX/", "w": 482, "h": 640, "tagi": "bursztyn"},
+    {"id": "DMacdD2ilQJ", "typ": "Bransoletka", "data": "22.07.2025", "url": "https://www.instagram.com/p/DMacdD2ilQJ/", "w": 480, "h": 640},
+    {"id": "DMY5htiiz0S", "typ": "Naszyjnik i bransoletka", "data": "21.07.2025", "url": "https://www.instagram.com/p/DMY5htiiz0S/", "w": 480, "h": 640, "tagi": "turkus"},
+    {"id": "DMY5PLYiUJU", "typ": "Bransoletka", "data": "21.07.2025", "url": "https://www.instagram.com/p/DMY5PLYiUJU/", "w": 480, "h": 640},
+    {"id": "DMLa7Tnil6G", "typ": "Bransoletka", "data": "16.07.2025", "url": "https://www.instagram.com/p/DMLa7Tnil6G/", "w": 640, "h": 640},
+    {"id": "DMGTzfsCBRD", "typ": "Pierścionek", "data": "14.07.2025", "url": "https://www.instagram.com/p/DMGTzfsCBRD/", "w": 640, "h": 640},
+    {"id": "DMD7fG6imAo", "typ": "Bransoletka i pierścionek", "data": "13.07.2025", "url": "https://www.instagram.com/p/DMD7fG6imAo/", "w": 480, "h": 640},
+    {"id": "DMD7B4sCuJL", "typ": "Kolczyki", "data": "13.07.2025", "url": "https://www.instagram.com/p/DMD7B4sCuJL/", "w": 480, "h": 640, "tagi": "perły"},
+    {"id": "DMD6v8wCCM1", "typ": "Bransoletka i pierścionek", "data": "13.07.2025", "url": "https://www.instagram.com/p/DMD6v8wCCM1/", "w": 575, "h": 640},
+    {"id": "DMD6glDiDGO", "typ": "Kolczyki", "data": "13.07.2025", "url": "https://www.instagram.com/p/DMD6glDiDGO/", "w": 482, "h": 640},
+    {"id": "DMD6SAziDfH", "typ": "Bransoletka", "data": "13.07.2025", "url": "https://www.instagram.com/p/DMD6SAziDfH/", "w": 640, "h": 640},
+    {"id": "DPfBAaijT2C", "typ": "Wisiory, zdjęcie zbiorcze", "data": "6.10.2025", "url": "https://www.instagram.com/reel/DPfBAaijT2C/", "w": 483, "h": 640},
+    {"id": "DPfA1FHCaw1", "typ": "Wisiory, zdjęcie zbiorcze", "data": "6.10.2025", "url": "https://www.instagram.com/reel/DPfA1FHCaw1/", "w": 483, "h": 640},
+    {"id": "DN8_Q6oAoUw", "typ": "Bransoletki, zdjęcie zbiorcze", "data": "29.08.2025", "url": "https://www.instagram.com/p/DN8_Q6oAoUw/", "w": 480, "h": 640}
+  ];
+  const KEY = 'kamienna-sroka-opisy';
+  const $ = id => document.getElementById(id);
+
+  // { [id]: { opis, waga } }
+  let dane = {};
+  try { dane = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* brak zapisu */ }
+
+  const wpis = p => ({ opis: (dane[p.id]?.opis || '').trim(), waga: (dane[p.id]?.waga || '').trim() });
+  const komplet = p => { const w = wpis(p); return Boolean(w.opis && w.waga); };
+  const zaczete = () => PRACE.filter(p => { const w = wpis(p); return w.opis || w.waga; });
+  const status = t => { $('status').textContent = t; };
+  const licz = () => { $('count').textContent = `${PRACE.filter(komplet).length} z ${PRACE.length} gotowe`; };
+
+  $('works').innerHTML = PRACE.map((p, i) => `
+    <li class="work" id="p-${p.id}">
+      <a href="${p.url}" target="_blank" rel="noopener"><img src="img/${p.id}.webp" width="${p.w}" height="${p.h}" alt="${p.typ}, praca nr ${i + 1}" loading="${i < 2 ? 'eager' : 'lazy'}"></a>
+      <div>
+        <h2>${i + 1}. ${p.typ}</h2>
+        <p class="meta">Na Instagramie od ${p.data}${p.tagi ? `. Oznaczone: ${p.tagi}` : ''}</p>
+        <label for="o-${p.id}">Opis</label>
+        <textarea id="o-${p.id}" data-id="${p.id}" data-pole="opis" rows="4" autocapitalize="sentences"></textarea>
+        <label for="w-${p.id}">${p.typ.includes(' i ') ? 'Waga kompletu' : 'Waga'}</label>
+        <div class="weight"><input id="w-${p.id}" data-id="${p.id}" data-pole="waga" type="text" inputmode="decimal" autocomplete="off"> <span>g</span></div>
+      </div>
+    </li>`).join('');
+
+  for (const el of document.querySelectorAll('[data-pole]')) el.value = dane[el.dataset.id]?.[el.dataset.pole] || '';
+  licz();
+
+  $('works').addEventListener('input', e => {
+    const { id, pole } = e.target.dataset;
+    if (!pole) return;
+    dane[id] = { ...dane[id], [pole]: e.target.value };
+    licz();
+    try {
+      localStorage.setItem(KEY, JSON.stringify(dane));
+      status('Zapisane');
+    } catch {
+      status('Nie zapisuje się! Wyślij przed zamknięciem');
+    }
+  });
+
+  const tekst = () => {
+    const lista = zaczete();
+    return `Kamienna Sroka, opisy prac (${lista.length} z ${PRACE.length})\n\n` + lista.map(p => {
+      const w = wpis(p);
+      return `${PRACE.indexOf(p) + 1}. ${p.typ} [${p.id}]\nWaga: ${w.waga ? w.waga + ' g' : 'brak'}\nOpis: ${w.opis || 'brak'}`;
+    }).join('\n\n');
+  };
+
+  const kopiuj = async () => {
+    if (!zaczete().length) return status('Najpierw coś wpisz');
+    try {
+      await navigator.clipboard.writeText(tekst());
+      status('Skopiowane, wklej w wiadomość');
+    } catch {
+      status('Nie udało się skopiować');
+    }
+  };
+
+  const wyslij = async () => {
+    if (!zaczete().length) return status('Najpierw coś wpisz');
+    if (!navigator.share) return kopiuj();
+    try {
+      await navigator.share({ text: tekst() });
+      status('Przekazane do wysłania');
+    } catch (e) {
+      if (e.name !== 'AbortError') kopiuj();
+    }
+  };
+
+  for (const b of document.querySelectorAll('[data-send]')) b.addEventListener('click', wyslij);
+  $('copy').addEventListener('click', kopiuj);
+
+  // Pierwsza nieuzupełniona praca poniżej tej, która jest teraz na ekranie; na końcu listy wraca do początku.
+  $('next').addEventListener('click', () => {
+    const puste = PRACE.filter(p => !komplet(p)).map(p => $(`p-${p.id}`));
+    if (!puste.length) return status('Wszystko uzupełnione');
+    (puste.find(el => el.getBoundingClientRect().top > 40) || puste[0]).scrollIntoView();
+  });
+  </script>
+</body>
+</html>
