@@ -4,18 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f1edf3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1c1520" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff">
   <title>Opisy prac | Kamienna Sroka</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
-    body { padding-bottom: 6rem; }
-    .frame { max-width: 60rem; }
-    h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); }
-    .intro { padding: 1.75rem 0 2rem; }
-    .intro p { max-width: 38rem; }
-    .works { margin: 0; padding: 0; list-style: none; }
+    /* Własne style, niezależne od /style.css, żeby zmiany na stronie głównej nie psuły formularza. */
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("/fonts/BricolageGrotesque.woff2") format("woff2");
+      font-weight: 400 600;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --ink: #1d2c86;
+      --muted: #56619b;
+      --rule: #b7c0e4;
+      --gutter: clamp(1.25rem, 3.4vw, 3.5rem);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      padding: 0 var(--gutter) 6rem;
+      background: #fff;
+      color: var(--ink);
+      font: 400 1.0625rem/1.5 "Bricolage Grotesque", system-ui, sans-serif;
+    }
+    .frame { max-width: 60rem; margin-inline: auto; }
+    h1, h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+    h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); letter-spacing: -0.045em; line-height: 0.95; }
+    h2 { font-size: 1.6rem; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 0.2rem; }
+    .intro { padding: 2rem 0; }
+    .intro p { max-width: 38rem; margin-top: 1rem; }
+    .works { padding: 0; list-style: none; }
     .work {
       display: grid;
       gap: 1rem 2rem;
@@ -23,44 +44,48 @@
       border-top: 1px solid var(--rule);
       scroll-margin-top: 0.5rem;
     }
-    .work img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 68vh;
-      object-fit: contain;
-    }
-    .work h2 { font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.15; }
-    .meta { margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--muted); }
+    .work img { display: block; width: 100%; height: auto; max-height: 68vh; object-fit: contain; }
+    .meta { margin-top: 0.4rem; font-size: 0.95rem; color: var(--muted); }
     label { display: block; margin: 1rem 0 0.35rem; font-weight: 600; }
     textarea, input {
       width: 100%;
       padding: 0.7rem 0.8rem;
-      border: 1px solid var(--rule);
+      border: 1px solid var(--muted);
       border-radius: 0;
-      background: transparent;
+      background: #fff;
       color: inherit;
-      font: 1.0625rem/1.5 system-ui, sans-serif;
+      font: inherit;
     }
     textarea { display: block; min-height: 7.5rem; resize: vertical; field-sizing: content; }
-    textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    textarea:focus, input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
     .weight { display: flex; align-items: center; gap: 0.6rem; }
     .weight input { width: 8rem; }
     .finish { padding: 2rem 0; border-top: 1px solid var(--rule); }
-    .finish .button { margin-right: 0.6rem; }
-    button { font: inherit; cursor: pointer; }
-    .button.quiet { background: transparent; color: var(--accent); }
+    .finish p { margin: 0.6rem 0 1.2rem; }
+    .button {
+      min-height: 44px;
+      margin-right: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      background: var(--ink);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .button.quiet { background: #fff; color: var(--ink); }
     .bar {
       position: fixed;
       inset: auto 0 0;
       z-index: 1;
-      padding: 0.6rem clamp(1.25rem, 5vw, 5rem) calc(0.6rem + env(safe-area-inset-bottom));
+      padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
       border-top: 1px solid var(--rule);
-      background: var(--paper);
+      background: #fff;
     }
     .bar .frame { display: flex; align-items: center; gap: 0.6rem; }
-    .bar p { flex: 1; margin: 0; line-height: 1.25; }
-    .bar .button { margin: 0; min-height: 44px; padding: 0.5rem 0.8rem; }
+    .bar p { flex: 1; line-height: 1.25; }
+    .bar .button { margin: 0; }
     .bar small { display: block; color: var(--muted); }
     @media (min-width: 46rem) {
       .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -68,10 +93,6 @@
   </style>
 </head>
 <body>
-  <header class="site-header frame">
-    <span class="brand">Kamienna Sroka</span>
-  </header>
-
   <main class="frame">
     <section class="intro">
       <h1>Opisy prac</h1>
