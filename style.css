@@ -39,6 +39,16 @@ a {
   text-underline-offset: 0.2em;
 }
 
+/* Pole dotyku co najmniej 44 px. */
+.intro a,
+.contact a {
+  padding-block: max(0.1em, (2.75rem - 1.4em) / 2);
+}
+
+.contact .mail a {
+  padding-block: max(0.1em, (2.75rem - 1.1em) / 2);
+}
+
 a:hover {
   text-decoration-thickness: 0.14em;
 }
