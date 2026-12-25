@@ -1,16 +1,28 @@
 # kamiennasroka.pl
 
-Strona Kamiennej Sroki: czysty HTML i CSS na GitHub Pages. Każda zmiana na gałęzi `main` od razu trafia na stronę.
+Strona Kamiennej Sroki: HTML i CSS na GitHub Pages, galerię składa wbudowany w Pages Jekyll. Każda zmiana na gałęzi `main` od razu trafia na stronę.
 
 ## Podgląd lokalny
 
 ```sh
-python3 -m http.server 8000
+gem install jekyll -v 3.10.0
+gem install kramdown-parser-gfm webrick
+jekyll serve
 ```
 
-Potem otwórz http://localhost:8000.
+Potem otwórz http://localhost:4000.
 
-## Wymiana naszyjnika
+## Nowa praca w galerii
+
+1. Zapisz zdjęcie w folderze `naszyjniki`, najlepiej pionowe 3:4 na jasnym tle, szerokość 1000 px.
+2. Skopiuj dowolny plik z folderu `_prace` pod nową nazwą i zmień w nim dane:
+
+   - `nazwa`, `zdjecie`, `opis` (co widać na zdjęciu, dla osób niewidomych i wyszukiwarek),
+   - `szerokosc` i `wysokosc` zdjęcia w pikselach,
+   - `kamienie` i `wymiary`: puste pola nie pokazują się na stronie,
+   - `kolejnosc`: mniejsza liczba jest bliżej początku.
+
+## Wymiana naszyjnika na górze strony
 
 1. Przygotuj zdjęcie na czysto białym tle, przycięte tak, żeby sznur dochodził do górnej krawędzi. Szerokość 700–1000 px.
 2. Zapisz je w folderze `naszyjniki`:

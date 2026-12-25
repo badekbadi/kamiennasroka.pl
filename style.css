@@ -22,7 +22,7 @@ body {
   font: 400 clamp(1.1rem, 1.35vw, 1.6rem) / 1.4 "Bricolage Grotesque", system-ui, sans-serif;
 }
 
-main {
+.hero {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -37,6 +37,16 @@ a {
   color: inherit;
   text-decoration-thickness: 0.07em;
   text-underline-offset: 0.2em;
+}
+
+/* Pole dotyku co najmniej 44 px. */
+.intro a,
+.contact a {
+  padding-block: max(0.1em, (2.75rem - 1.4em) / 2);
+}
+
+.contact .mail a {
+  padding-block: max(0.1em, (2.75rem - 1.1em) / 2);
 }
 
 a:hover {
@@ -101,6 +111,106 @@ h1 {
   opacity: 0;
 }
 
+h2 {
+  font-size: clamp(2rem, 4.4vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+/* Galeria: prace wiszą na wspólnej listwie, tak jak na górze strony. */
+.works {
+  padding: clamp(4rem, 9vw, 9rem) var(--gutter) clamp(4rem, 8vw, 8rem);
+}
+
+.works ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 5rem) 0;
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  padding: 0;
+  list-style: none;
+}
+
+.works li {
+  padding-inline: clamp(0.5rem, 2vw, 2.5rem);
+  border-top: 0.4rem solid var(--ink);
+}
+
+.works img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: top;
+}
+
+.works h3 {
+  margin-top: 1rem;
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.works .more {
+  padding: 0;
+}
+
+.more a {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-height: 12rem;
+  padding: clamp(1rem, 2.4vw, 2.5rem);
+  background: #f08a63;
+  font-size: clamp(1.3rem, 2.9vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2.5rem clamp(2.5rem, 7vw, 8rem);
+  padding: clamp(4rem, 9vw, 9rem) var(--gutter);
+  background: var(--ink);
+  color: #fff;
+}
+
+.about blockquote {
+  font-size: clamp(2.6rem, 6.6vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-indent: -0.33em;
+  padding-left: 0.33em;
+}
+
+.about h2 {
+  font-size: 1.5em;
+  letter-spacing: -0.02em;
+}
+
+.about p {
+  max-width: 34em;
+  margin-top: 1em;
+}
+
+.contact {
+  padding: clamp(4rem, 8vw, 8rem) var(--gutter);
+  background: #e4eafa;
+}
+
+.contact .mail {
+  margin: 0.6em 0 0.4em;
+  font-size: clamp(1.7rem, 5vw, 5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
 .notfound {
   grid-template-columns: 1fr;
   margin-block: auto;
@@ -112,6 +222,10 @@ h1 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .rail img {
     animation: sway 2.6s ease-out;
   }
@@ -250,6 +364,14 @@ h1 {
 
   .title {
     font-size: min(18.5vw, 12vh);
+  }
+
+  .works ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about {
+    grid-template-columns: 1fr;
   }
 
   .notfound h1 {
