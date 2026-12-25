@@ -13,7 +13,16 @@ const zgodne = async (a, b) => {
 
 export default {
   async fetch(req, env) {
-    const { pathname } = new URL(req.url);
+    const url = new URL(req.url);
+    const { pathname } = url;
+
+    // Jeden adres strony: https, bez www.
+    if (/^(www\.)?kamiennasroka\.pl$/.test(url.hostname) && (url.protocol === 'http:' || url.hostname.startsWith('www.'))) {
+      url.protocol = 'https:';
+      url.hostname = 'kamiennasroka.pl';
+      return Response.redirect(url, 301);
+    }
+
     if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
 
     const cors = {
